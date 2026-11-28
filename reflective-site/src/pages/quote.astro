@@ -1,0 +1,18 @@
+---
+import QuoteForm from '../components/QuoteForm.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/catalog';
+---
+
+<Base title="Request a quote" description="Ask for samples or a factory quote for retroreflective materials." path="/quote/">
+  <div class="wrap section grid-2">
+    <div>
+      <p class="kicker">Samples and quotes</p>
+      <h1 style="font-size:clamp(3.2rem,7vw,5.2rem)">Request a quote</h1>
+      <p class="lede">
+        Use this when you want a sample, a price range, or a private-label pack. Mail goes to {site.email} only after that mailbox exists. Until then, the draft still shows you the exact text.
+      </p>
+    </div>
+    <QuoteForm />
+  </div>
+</Base>

@@ -1,0 +1,68 @@
+---
+import { products, site } from '../data/catalog';
+---
+
+<form class="form" id="quote-form" data-email={site.email}>
+  <p class="form-note">
+    Five fields. The button opens a message to {site.email} in your email app. This page does not store the inquiry.
+  </p>
+  <label>
+    Email
+    <input name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+  </label>
+  <label>
+    Product
+    <select name="product" required>
+      <option value="">Choose a line</option>
+      {products.map((item) => <option value={item.keyword}>{item.keyword}</option>)}
+      <option value="Not sure yet">Not sure yet</option>
+    </select>
+  </label>
+  <label>
+    Estimated quantity
+    <input name="quantity" required placeholder="Rolls, square meters, or sets" />
+  </label>
+  <label>
+    Destination market or standard
+    <input name="market" required placeholder="Example: US trailers, DOT-style red-white tape" />
+  </label>
+  <label>
+    Details
+    <textarea name="details" placeholder="Color, width, printed or plain, private label, and any drawing notes."></textarea>
+  </label>
+  <button class="btn" type="submit">Open this request in email</button>
+  <div class="quote-result" id="quote-result" role="status"></div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#quote-form');
+  const result = document.querySelector<HTMLElement>('#quote-result');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const data = new FormData(form);
+    const lines = [
+      'ReflectivePlus sample / quote request',
+      '',
+      `From: ${data.get('email')}`,
+      `Product: ${data.get('product')}`,
+      `Quantity: ${data.get('quantity')}`,
+      `Market or standard: ${data.get('market')}`,
+      '',
+      String(data.get('details') || '(no extra details)'),
+    ];
+    const body = lines.join('\n');
+    const email = form.dataset.email || '';
+    const href = `mailto:${email}?subject=${encodeURIComponent('Quote request — ReflectivePlus')}&body=${encodeURIComponent(body)}`;
+    if (result) {
+      result.classList.add('show');
+      result.innerHTML = `<p>Your email app should open a draft to ${email}. If it does not, copy this text and send it yourself.</p><pre></pre>`;
+      const pre = result.querySelector('pre');
+      if (pre) pre.textContent = body;
+    }
+    window.location.href = href;
+  });
+</script>

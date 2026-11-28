@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { standards } from '../../data/catalog';
+---
+
+<Base
+  title="Standards"
+  description="Plain-language pages for the reflective-material documents buyers name. None of them is a certificate."
+  path="/standards/"
+>
+  <div class="wrap section">
+    <p class="kicker">Documents</p>
+    <h1 class="page-title">Standards</h1>
+    <p class="lede">
+      Each page explains one document and what to ask a supplier to show. None of them says ReflectivePlus has passed it.
+    </p>
+    <div class="grid-2" style="margin-top:1.4rem">
+      {
+        standards.map((item) => (
+          <a class="card" href={`/standards/${item.slug}/`}>
+            <div class="card-body">
+              <h2 style="font-size:1.8rem">{item.keyword}</h2>
+              <p>{item.description}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>

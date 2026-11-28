@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { products } from '../../data/catalog';
+---
+
+<Base
+  title="Products"
+  description="Catalog of reflective tape, conspicuity tape, reflective vinyl, reflective fabric, heat-transfer film, and microprismatic sheeting."
+  path="/products/"
+>
+  <div class="wrap section">
+    <p class="kicker">Catalog</p>
+    <h1 class="page-title">Products</h1>
+    <p class="lede">
+      One page owns one product name. Sign faces are on the sheeting homepage, not in this list.
+    </p>
+    <div class="grid-2" style="margin-top:1.4rem">
+      {
+        products.map((item) => (
+          <a class="card" href={`/products/${item.slug}/`}>
+            <div class={`swatch swatch-${item.swatch}`} aria-hidden="true"></div>
+            <div class="card-body">
+              <h2 style="font-size:2rem">{item.keyword}</h2>
+              <p>{item.description}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>

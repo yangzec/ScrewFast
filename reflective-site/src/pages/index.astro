@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { products, site, standards } from '../data/catalog';
+
+const homeKeyword = 'Reflective sheeting';
+const featuredStandards = standards.filter((item) =>
+  ['astm-d4956', 'en-12899-1', 'dot-c2'].includes(item.slug),
+);
+---
+
+<Base
+  title={homeKeyword}
+  description={site.description}
+  path="/"
+>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Sign sheeting · neutral pack · samples first</p>
+      <h1>{homeKeyword}</h1>
+      <p class="lede">
+        Reflective sheeting is the face film for traffic signs, work-zone boards, and commercial graphics that have to stay readable after dark. Tell us the viewing distance, the color, and the clause on your drawing. We quote a grade against that, then send a sample before any bulk order.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/quote/">Request a sample</a>
+        <a class="btn ghost" href="/buy/choose-a-grade/">How to choose a grade</a>
+      </div>
+    </div>
+    <aside class="spec-card">
+      <p class="kicker">What a sheeting quote needs</p>
+      <div
+        class="swatch swatch-sheeting"
+        style="height:72px; margin-bottom:0.8rem"
+        role="img"
+        aria-label="Reflective sheeting"
+      >
+      </div>
+      <ol>
+        <li><strong>01</strong> Viewing distance and color.</li>
+        <li><strong>02</strong> Printed, plotter-cut, or plain.</li>
+        <li><strong>03</strong> The standard clause already on the drawing, if there is one.</li>
+      </ol>
+    </aside>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Other lines</h2>
+        <p>Each of these has its own page and its own wording. They are not the sheeting offer.</p>
+      </div>
+      <div class="grid-3">
+        {
+          products.map((item) => (
+            <a class="card" href={`/products/${item.slug}/`}>
+              <div class={`swatch swatch-${item.swatch}`} aria-hidden="true"></div>
+              <div class="card-body">
+                <h3>{item.keyword}</h3>
+                <p>{item.description}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Documents buyers name</h2>
+        <p class="disclaimer">
+          These pages explain the document. They are not a certificate, and they do not list a type this site claims to have passed.
+        </p>
+      </div>
+      <div class="grid-3">
+        {
+          featuredStandards.map((item) => (
+            <a class="card" href={`/standards/${item.slug}/`}>
+              <div class="card-body">
+                <h3>{item.keyword}</h3>
+                <p>{item.description}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <p style="margin-top:1rem"><a href="/standards/">All standards</a></p>
+    </div>
+  </section>
+</Base>

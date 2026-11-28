@@ -1,0 +1,16 @@
+---
+import KeywordPage from '../../components/KeywordPage.astro';
+import Base from '../../layouts/Base.astro';
+import { buying, buyingBySlug } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return buying.map((item) => ({ params: { slug: item.slug } }));
+}
+
+const page = buyingBySlug(Astro.params.slug ?? '');
+if (!page) throw new Error('Missing buying page');
+---
+
+<Base title={page.keyword} description={page.description} path={`/buy/${page.slug}/`}>
+  <KeywordPage page={page} />
+</Base>

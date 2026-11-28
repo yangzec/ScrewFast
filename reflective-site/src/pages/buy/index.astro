@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { buying } from '../../data/catalog';
+---
+
+<Base
+  title="Buying"
+  description="How to choose a grade, check an approval claim, compare a specified brand, and ask for samples or a data sheet."
+  path="/buy/"
+>
+  <div class="wrap section">
+    <p class="kicker">Before the purchase order</p>
+    <h1 class="page-title">Buying</h1>
+    <p class="lede">Six notes for the questions that show up before a price is useful.</p>
+    <div class="grid-2" style="margin-top:1.4rem">
+      {
+        buying.map((item) => (
+          <a class="card" href={`/buy/${item.slug}/`}>
+            <div class="card-body">
+              <h2 style="font-size:1.8rem">{item.keyword}</h2>
+              <p>{item.description}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>

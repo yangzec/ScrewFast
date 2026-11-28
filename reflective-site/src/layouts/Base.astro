@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { site } from '../data/catalog';
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+}
+
+const { title, description = site.description, path = Astro.url.pathname } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} — ${site.name}`;
+const canonical = new URL(path, site.url).toString();
+const nav = [
+  { href: '/products/', label: 'Products' },
+  { href: '/standards/', label: 'Standards' },
+  { href: '/buy/', label: 'Buying' },
+  { href: '/quote/', label: 'Request a quote' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,650&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="header-row">
+        <a class="wordmark" href="/">Reflective<span>Plus</span></a>
+        <nav aria-label="Primary">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                aria-current={path.startsWith(item.href) ? 'page' : undefined}
+                class={item.href === '/quote/' ? 'nav-cta' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+      <div class="tape" aria-hidden="true"></div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-row">
+        <div>
+          <strong class="wordmark">Reflective<span>Plus</span></strong>
+          <p class="fine">
+            Neutral packaging and private label for retroreflective materials. No factory brand on the goods unless you ask for one.
+          </p>
+        </div>
+        <p>
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          <a href="/quote/">Request samples or a quote</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

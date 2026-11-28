@@ -1,0 +1,49 @@
+---
+import type { KeywordPage } from '../data/types';
+
+interface Props {
+  page: KeywordPage;
+}
+
+const { page } = Astro.props;
+---
+
+<article class="wrap section">
+  <p class="kicker">{page.kicker}</p>
+  <h1 class="page-title">{page.keyword}</h1>
+  <div class="grid-2" style="margin-top:1.2rem; align-items:start">
+    <div>
+      <div
+        class={`swatch swatch-${page.swatch}`}
+        style="height:160px; border:1px solid var(--line)"
+        role="img"
+        aria-label={page.keyword}
+      >
+      </div>
+      <p class="lede">{page.summary}</p>
+      {
+        page.sections.map((section) => (
+          <section>
+            <h2 style="font-size:2rem; margin-top:1.4rem">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))
+      }
+      <p><a class="btn" href="/quote/">Request a quote</a></p>
+    </div>
+    <aside>
+      <h2 style="font-size:2rem">Related pages</h2>
+      <ul class="steps" style="margin-top:0.8rem">
+        {
+          page.related.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</article>
