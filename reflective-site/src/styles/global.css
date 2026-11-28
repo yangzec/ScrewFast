@@ -250,8 +250,78 @@ textarea { min-height: 8rem; resize: vertical; }
 .site-footer a { color: var(--paper); }
 .fine { color: #b7b1a6; max-width: 36rem; }
 
+.hero-visual { align-items: start; }
+.hero-panel { display: grid; gap: 0; }
+.media-figure { margin: 0; }
+.media-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  background: var(--paper-2);
+}
+.media-hero .media-img,
+.media-hero-edge .media-img {
+  max-height: min(52vh, 420px);
+  border: 1px solid var(--line);
+}
+.media-hero-edge .media-img { max-height: 280px; }
+.media-banner .media-img { max-height: 360px; border: 1px solid var(--line); }
+.media-cap {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+.media-credit { opacity: 0.85; }
+.media-fallback { height: 220px; border: 1px solid var(--line); }
+.aside-doc .media-img { border: 1px solid var(--line); max-height: 340px; }
+.page-aside .aside-doc { margin-bottom: 1.2rem; }
+
+.section-muted { background: var(--paper-2); padding: 1.6rem 0; }
+.trust-band { padding-top: 0; padding-bottom: 1.2rem; }
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.2fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+.trust-item img {
+  height: 88px;
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.trust-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--red);
+  padding-left: 0.75rem;
+}
+
+.grid-applications {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.card-photo img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+.card-standard img { filter: saturate(0.85) contrast(1.05); height: 120px; }
+.card-photo .card-body h3 { font-size: 1.45rem; }
+
+.spec-overlay { margin-top: -0.05rem; border: 1px solid #000; }
+
 @media (max-width: 900px) {
   .hero, .grid-4, .grid-3, .grid-2, .section-head { grid-template-columns: 1fr; display: grid; }
+  .grid-applications { grid-template-columns: repeat(2, 1fr); }
+  .trust-strip { grid-template-columns: 1fr; }
+  .trust-item img { height: 120px; }
   .header-row { align-items: flex-start; }
   nav { width: 100%; }
   nav a { font-size: 1rem; }

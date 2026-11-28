@@ -1,6 +1,16 @@
 ---
+import MediaFigure from '../components/MediaFigure.astro';
 import Base from '../layouts/Base.astro';
-import { products, site, standards } from '../data/catalog';
+import {
+  applications,
+  heroMedia,
+  homeSheetingMedia,
+  productMedia,
+  products,
+  site,
+  standards,
+  trustStrip,
+} from '../data/catalog';
 
 const homeKeyword = 'Reflective sheeting';
 const featuredStandards = standards.filter((item) =>
@@ -8,13 +18,9 @@ const featuredStandards = standards.filter((item) =>
 );
 ---
 
-<Base
-  title={homeKeyword}
-  description={site.description}
-  path="/"
->
-  <div class="wrap hero">
-    <div>
+<Base title={homeKeyword} description={site.description} path="/">
+  <div class="wrap hero hero-visual">
+    <div class="hero-copy">
       <p class="kicker">Sign sheeting · neutral pack · samples first</p>
       <h1>{homeKeyword}</h1>
       <p class="lede">
@@ -25,22 +31,61 @@ const featuredStandards = standards.filter((item) =>
         <a class="btn ghost" href="/buy/choose-a-grade/">How to choose a grade</a>
       </div>
     </div>
-    <aside class="spec-card">
-      <p class="kicker">What a sheeting quote needs</p>
-      <div
-        class="swatch swatch-sheeting"
-        style="height:72px; margin-bottom:0.8rem"
-        role="img"
-        aria-label="Reflective sheeting"
-      >
-      </div>
-      <ol>
-        <li><strong>01</strong> Viewing distance and color.</li>
-        <li><strong>02</strong> Printed, plotter-cut, or plain.</li>
-        <li><strong>03</strong> The standard clause already on the drawing, if there is one.</li>
-      </ol>
-    </aside>
+    <div class="hero-panel">
+      <MediaFigure asset={heroMedia} class="media-hero-edge" loading="eager" />
+      <aside class="spec-card spec-overlay">
+        <p class="kicker">What a sheeting quote needs</p>
+        <ol>
+          <li><strong>01</strong> Viewing distance and color.</li>
+          <li><strong>02</strong> Printed, plotter-cut, or plain.</li>
+          <li><strong>03</strong> The standard clause already on the drawing, if there is one.</li>
+        </ol>
+      </aside>
+    </div>
   </div>
+
+  <section class="section trust-band">
+    <div class="wrap trust-strip">
+      {
+        trustStrip.map((asset) => (
+          <div class="trust-item">
+            <img src={asset.src} alt={asset.alt} loading="lazy" decoding="async" />
+          </div>
+        ))
+      }
+      <p class="trust-note">
+        Photos illustrate typical jobs. They are not certificate scans and they are not a promise that a lot passed a named test.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="wrap">
+      <MediaFigure asset={homeSheetingMedia} class="media-banner" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where buyers use it</h2>
+        <p>Scenario photos route you to the right product line. Full application pages come in a later batch.</p>
+      </div>
+      <div class="grid-applications">
+        {
+          applications.map((item) => (
+            <a class="card card-photo" href={item.href}>
+              <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" />
+              <div class="card-body">
+                <p class="code">{item.keyword}</p>
+                <h3>{item.title}</h3>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap">
@@ -50,15 +95,20 @@ const featuredStandards = standards.filter((item) =>
       </div>
       <div class="grid-3">
         {
-          products.map((item) => (
-            <a class="card" href={`/products/${item.slug}/`}>
-              <div class={`swatch swatch-${item.swatch}`} aria-hidden="true"></div>
+          products.map((item) => {
+            const media = productMedia[item.slug];
+            return (
+            <a class="card card-photo" href={`/products/${item.slug}/`}>
+              {media && (
+                <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+              )}
               <div class="card-body">
                 <h3>{item.keyword}</h3>
                 <p>{item.description}</p>
               </div>
             </a>
-          ))
+          );
+          })
         }
       </div>
     </div>
@@ -75,7 +125,8 @@ const featuredStandards = standards.filter((item) =>
       <div class="grid-3">
         {
           featuredStandards.map((item) => (
-            <a class="card" href={`/standards/${item.slug}/`}>
+            <a class="card card-photo card-standard" href={`/standards/${item.slug}/`}>
+              <img src="/images/hero/highway-sign-city.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" />
               <div class="card-body">
                 <h3>{item.keyword}</h3>
                 <p>{item.description}</p>

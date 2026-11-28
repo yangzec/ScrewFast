@@ -1,0 +1,37 @@
+---
+import type { MediaAsset } from '../data/media';
+
+interface Props {
+  asset: MediaAsset;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  sizes?: string;
+}
+
+const { asset, class: className = '', loading = 'lazy', sizes } = Astro.props;
+const isSvg = asset.src.endsWith('.svg');
+---
+
+<figure class:list={['media-figure', className]}>
+  {
+    isSvg ? (
+      <img src={asset.src} alt={asset.alt} loading={loading} class="media-img" />
+    ) : (
+      <img
+        src={asset.src}
+        alt={asset.alt}
+        loading={loading}
+        decoding="async"
+        class="media-img"
+        sizes={sizes}
+      />
+    )
+  }
+  {(asset.caption || asset.credit) && (
+    <figcaption class="media-cap">
+      {asset.caption}
+      {asset.caption && asset.credit && ' · '}
+      {asset.credit && <span class="media-credit">{asset.credit}</span>}
+    </figcaption>
+  )}
+</figure>

@@ -10,3 +10,13 @@ export { products, productBySlug } from './products';
 export { standards, standardBySlug } from './standards';
 export { buying, buyingBySlug } from './buying';
 export type { KeywordPage } from './types';
+export {
+  applications,
+  documentSample,
+  heroMedia,
+  homeSheetingMedia,
+  productMedia,
+  standardThumb,
+  trustStrip,
+} from './media';
+export type { MediaAsset } from './media';

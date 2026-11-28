@@ -1,7 +1,7 @@
 ---
 import KeywordPage from '../../components/KeywordPage.astro';
 import Base from '../../layouts/Base.astro';
-import { productBySlug, products } from '../../data/catalog';
+import { productBySlug, productMedia, products } from '../../data/catalog';
 
 export function getStaticPaths() {
   return products.map((item) => ({ params: { slug: item.slug } }));
@@ -12,5 +12,5 @@ if (!page) throw new Error('Missing product');
 ---
 
 <Base title={page.keyword} description={page.description} path={`/products/${page.slug}/`}>
-  <KeywordPage page={page} />
+  <KeywordPage page={page} media={productMedia[page.slug]} />
 </Base>

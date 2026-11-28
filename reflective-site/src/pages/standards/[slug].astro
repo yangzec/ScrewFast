@@ -1,7 +1,7 @@
 ---
 import KeywordPage from '../../components/KeywordPage.astro';
 import Base from '../../layouts/Base.astro';
-import { standardBySlug, standards } from '../../data/catalog';
+import { standardBySlug, standardThumb, standards } from '../../data/catalog';
 
 export function getStaticPaths() {
   return standards.map((item) => ({ params: { slug: item.slug } }));
@@ -12,5 +12,5 @@ if (!page) throw new Error('Missing standard');
 ---
 
 <Base title={page.keyword} description={page.description} path={`/standards/${page.slug}/`}>
-  <KeywordPage page={page} />
+  <KeywordPage page={page} media={standardThumb} />
 </Base>

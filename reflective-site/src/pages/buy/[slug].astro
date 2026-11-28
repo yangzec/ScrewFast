@@ -1,7 +1,7 @@
 ---
 import KeywordPage from '../../components/KeywordPage.astro';
 import Base from '../../layouts/Base.astro';
-import { buying, buyingBySlug } from '../../data/catalog';
+import { buying, buyingBySlug, documentSample, homeSheetingMedia } from '../../data/catalog';
 
 export function getStaticPaths() {
   return buying.map((item) => ({ params: { slug: item.slug } }));
@@ -9,8 +9,17 @@ export function getStaticPaths() {
 
 const page = buyingBySlug(Astro.params.slug ?? '');
 if (!page) throw new Error('Missing buying page');
+const asideMedia =
+  page.slug === 'how-to-request-a-tds' ||
+  page.slug === 'spot-unapproved-tape' ||
+  page.slug === 'factory-audit'
+    ? documentSample
+    : undefined;
+const media = page.slug === 'choose-a-grade' || page.slug === 'brand-grade-alternative'
+  ? homeSheetingMedia
+  : undefined;
 ---
 
 <Base title={page.keyword} description={page.description} path={`/buy/${page.slug}/`}>
-  <KeywordPage page={page} />
+  <KeywordPage page={page} media={media} asideMedia={asideMedia} />
 </Base>

@@ -1,29 +1,38 @@
 ---
+import MediaFigure from './MediaFigure.astro';
+import type { MediaAsset } from '../data/media';
 import type { KeywordPage } from '../data/types';
 
 interface Props {
   page: KeywordPage;
+  media?: MediaAsset;
+  asideMedia?: MediaAsset;
 }
 
-const { page } = Astro.props;
+const { page, media, asideMedia } = Astro.props;
 ---
 
-<article class="wrap section">
+<article class="wrap section page-article">
   <p class="kicker">{page.kicker}</p>
   <h1 class="page-title">{page.keyword}</h1>
-  <div class="grid-2" style="margin-top:1.2rem; align-items:start">
-    <div>
-      <div
-        class={`swatch swatch-${page.swatch}`}
-        style="height:160px; border:1px solid var(--line)"
-        role="img"
-        aria-label={page.keyword}
-      >
-      </div>
+  <div class="grid-2 page-grid" style="margin-top:1.2rem; align-items:start">
+    <div class="page-main">
+      {
+        media ? (
+          <MediaFigure asset={media} class="media-hero" loading="eager" />
+        ) : (
+          <div
+            class={`swatch swatch-${page.swatch} media-fallback`}
+            role="img"
+            aria-label={page.keyword}
+          >
+          </div>
+        )
+      }
       <p class="lede">{page.summary}</p>
       {
         page.sections.map((section) => (
-          <section>
+          <section class="prose-block">
             <h2 style="font-size:2rem; margin-top:1.4rem">{section.heading}</h2>
             {section.paragraphs.map((paragraph) => (
               <p>{paragraph}</p>
@@ -33,7 +42,8 @@ const { page } = Astro.props;
       }
       <p><a class="btn" href="/quote/">Request a quote</a></p>
     </div>
-    <aside>
+  <aside class="page-aside">
+      {asideMedia && <MediaFigure asset={asideMedia} class="aside-doc" />}
       <h2 style="font-size:2rem">Related pages</h2>
       <ul class="steps" style="margin-top:0.8rem">
         {

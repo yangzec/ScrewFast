@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { products } from '../../data/catalog';
+import { productMedia, products } from '../../data/catalog';
 ---
 
 <Base
@@ -16,15 +16,18 @@ import { products } from '../../data/catalog';
     </p>
     <div class="grid-2" style="margin-top:1.4rem">
       {
-        products.map((item) => (
-          <a class="card" href={`/products/${item.slug}/`}>
-            <div class={`swatch swatch-${item.swatch}`} aria-hidden="true"></div>
+        products.map((item) => {
+          const media = productMedia[item.slug];
+          return (
+          <a class="card card-photo" href={`/products/${item.slug}/`}>
+            {media && <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />}
             <div class="card-body">
               <h2 style="font-size:2rem">{item.keyword}</h2>
               <p>{item.description}</p>
             </div>
           </a>
-        ))
+        );
+        })
       }
     </div>
   </div>
